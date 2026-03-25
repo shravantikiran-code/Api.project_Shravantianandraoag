@@ -1,0 +1,48 @@
+<<h2>Shravanti API Project 🚀</h2>>
+<html>
+<head>
+  <title>API Project</title>
+</head>
+<body>
+
+<h2>User List</h2>
+
+<button onclick="getUsers()">Load Users</button>
+
+<ul id="userList"></ul>
+
+<script>
+function getUsers() {
+  fetch('https://jsonplaceholder.typicode.com/users')
+    .then(response => response.json())
+    .then(data => {
+      let list = document.getElementById("userList");
+      list.innerHTML = "";
+
+      data.forEach(user => {
+        let li = document.createElement("li");
+        li.textContent = user.name + " | " + user.email + " | " + user.phone;
+        list.appendChild(li);
+      });
+    });
+}
+</script>
+
+</body>
+</html>
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+button {
+  padding: 10px;
+  background-color: blue;
+  color: white;
+  border: none;
+}
+li {
+  margin: 5px 0;
+}
+</style>
+
